@@ -32,6 +32,7 @@ public class Main {
         System.out.println("=== CSC 222: Student Creator ===");
         System.out.println("Type 'student'   to add a Student");
         System.out.println("Type 'workstudy' to add a WorkStudyStudent");
+        System.out.println("Type 'scholarship' to add a ScholarshipStudent");
         System.out.println("Type 'quit'      to stop and display all entries");
         System.out.println("----------------------------------------------");
 
@@ -108,6 +109,46 @@ public class Main {
                     System.out.println("Roster is full. Cannot add more entries.\n");
                 } // end if space left
             } // end else if workstudy
+
+            //logic for scholarship student
+            else if (choice.equals("scholarship")) {
+                // -----------------------------------
+                // Gather common (Student) fields
+                // -----------------------------------
+                String name = prompt(sc, "Name: ");
+                String major = prompt(sc, "Major: ");
+                String email = prompt(sc, "Email: ");
+                String phone = prompt(sc, "Phone (or press Enter for default): ");
+
+                // -----------------------------------
+                // Gather Scholarship-specific fields
+                // -----------------------------------
+                String scholarshipName = prompt(sc, "Scholarship Name (e.g., Volvo Workers): ");
+                double scholarshipAmount = promptDouble(sc, "Scholarship Amount (e.g., 15000): ");
+
+                ScholarshipStudent ss;
+
+                if (phone.isEmpty()) {
+                    // constructor that chains to Student(name, major, email)
+                    ss = new ScholarshipStudent(name, major, email, scholarshipAmount, scholarshipName);
+                } else {
+                    // full constructor including phone
+                    ss = new ScholarshipStudent(name, major, email, phone, scholarshipAmount, scholarshipName);
+                } // end if/else phone empty
+
+                if (count < MAX) {
+                    roster[count] = ss; // stored as Student reference (polymorphism)
+                    count = count + 1;
+                    System.out.println("Added ScholarshipStudent.\n");
+                } else {
+                    System.out.println("Roster is full. Cannot add more entries.\n");
+                } // end if space left
+            } // end else if scholarship
+
+
+
+
+
             else {
                 System.out.println("Unrecognized option. Please type 'student', 'workstudy', or 'quit'.\n");
             } // end else (choice not recognized)
